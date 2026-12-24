@@ -1,6 +1,6 @@
 ﻿# Arjun Soundarajan — Portfolio (Vite + React)
 
-Interactive portfolio with a CD jewel-case shelf, About, Projects, and Contact pages.
+Portfolio with Home, About, Projects, Experience and Contact pages (version 2, classic dark theme).
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Output is written to `dist/`.
 
 ## Routing
 
-This app uses **HashRouter** (`#/`, `#/about`, `#/projects`, `#/contact`) with Vite `base: './'`.
+This app uses **HashRouter** (`#/`, `#/about`, `#/projects`, `#/experience`, `#/contact`) with Vite `base: './'`.
 
 That combination works when:
 - opening files from a folder,
@@ -33,7 +33,7 @@ Clean path URLs (`BrowserRouter`) need server rewrite rules and break with a rel
 
 ## Layout
 
-- `src/` — React app (pages, components, styles, data, CD shelf engine)
+- `src/` — React app (pages, components, styles, data)
 - `public/assets` — images (served as `assets/...`)
 - `_legacy/` — previous static HTML/CSS/JS site (backup; not used by the React app)
 

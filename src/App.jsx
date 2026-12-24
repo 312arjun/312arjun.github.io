@@ -1,7 +1,9 @@
-﻿import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Nav from "./components/Nav.jsx";
-import Work from "./pages/Work.jsx";
+import { Footer } from "./components/ui.jsx";
+import Home from "./pages/Home.jsx";
+import Experience from "./pages/Experience.jsx";
 import About from "./pages/About.jsx";
 import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -19,11 +21,12 @@ function AnimatedRoutes() {
         transition={{ duration: 0.25, ease: "easeOut" }}
       >
         <Routes location={location}>
-          <Route path="/" element={<Work />} />
+          <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/experience" element={<Experience />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Work />} />
+          <Route path="*" element={<Home />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
@@ -33,10 +36,13 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <HashRouter>
-      <div className="page-shell">
-        <Nav />
-        <AnimatedRoutes />
-      </div>
+      <MotionConfig reducedMotion="user">
+        <div className="page-shell">
+          <Nav />
+          <AnimatedRoutes />
+          <Footer />
+        </div>
+      </MotionConfig>
     </HashRouter>
   );
 }

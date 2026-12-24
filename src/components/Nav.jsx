@@ -1,28 +1,34 @@
-﻿import { NavLink } from "react-router-dom";
-import "../styles/nav.css";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import Icon from "./icons.jsx";
 
 const links = [
-  { to: "/", label: "WORK", end: true },
-  { to: "/about", label: "ABOUT" },
-  { to: "/projects", label: "PROJECTS" },
-  { to: "/contact", label: "CONTACT" },
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/experience", label: "Experience" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+
   return (
-    <nav className="navbar">
-      <NavLink className="logo" to="/">
-        Arjun <span className="slash">//</span>
-      </NavLink>
-      <ul className="nav-links">
-        {links.map((l) => (
-          <li key={l.to}>
-            <NavLink to={l.to} end={l.end} className={({ isActive }) => (isActive ? "active" : undefined)}>
-              {l.label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <header className="nav">
+      <div className="wrap">
+        <Link className="logo" to="/" aria-label="Arjun Soundarajan, home">AS</Link>
+        <button type="button" className="nav-toggle" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Icon name={open ? "close" : "menu"} size={22} />
+        </button>
+        <nav className={open ? "nav-links open" : "nav-links"}>
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.to === "/"}>{l.label}</NavLink>
+          ))}
+        </nav>
+        <Link className="btn btn-line btn-small talk" to="/contact">Let’s Talk <Icon name="arrow" size={14} /></Link>
+      </div>
+    </header>
   );
 }

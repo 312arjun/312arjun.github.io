@@ -1,139 +1,54 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import Icon from "../components/icons.jsx";
+import { Reveal, PageHead, ConnectBand } from "../components/ui.jsx";
 import { ABOUT } from "../data/about.js";
-import { ICONS } from "../data/aboutIcons.js";
-import { skillMarkSvg } from "../data/skillMarks.js";
+import { SKILL_GROUPS } from "../data/projects.js";
 import { asset } from "../data/paths.js";
-import { Icon } from "../components/Icon.jsx";
-import "../styles/about.css";
+
+const SERVICE_ICONS = { monitor: "window", gear: "cloud", cube: "home", shield: "shield" };
 
 export default function About() {
-  const [hasPhoto, setHasPhoto] = useState(false);
-
-  useEffect(() => {
-    document.title = ABOUT.pageTitle || "Arjun Soundarajan — About";
-  }, []);
+  useEffect(() => { document.title = ABOUT.pageTitle; }, []);
 
   return (
-    <>
-      <main>
-        <section className="top-row" aria-label="About intro">
-          <div className="bio-col">
-            <div className="section-tag">{ABOUT.tag}</div>
-            <h1>
-              {ABOUT.headlineBefore}
-              <span className="accent">{ABOUT.headlineAccent}</span>
-            </h1>
-            <div className="role">{ABOUT.role}</div>
-            <p className="bio">{ABOUT.bio}</p>
-            <div className="location">
-              <span className="dot" aria-hidden="true" />
-              <span>{ABOUT.location}</span>
-            </div>
-            <div className="btn-row">
-              <Link className="btn btn-text" to="/contact">
-                Get in touch →
-              </Link>
-            </div>
-          </div>
+    <main className="wrap">
+      <PageHead eyebrow="About" title="Hi, I’m" accent="Arjun." />
 
-          <div className="portrait-col">
-            <div className={`portrait-frame${hasPhoto ? " has-photo" : ""}`}>
-              <img
-                src={asset(ABOUT.photo)}
-                alt="Portrait of Arjun Soundarajan"
-                onLoad={() => setHasPhoto(true)}
-                onError={(e) => {
-                  setHasPhoto(false);
-                  e.currentTarget.removeAttribute("src");
-                }}
-              />
-              <div className="portrait-placeholder">
-                <div className="initials">{ABOUT.initials || "AS"}</div>
-                <div className="hint">Add assets/about_photo.webp</div>
-              </div>
-              <div className="status-pill">
-                <span className="live" aria-hidden="true" />
-                <span>{ABOUT.status}</span>
-              </div>
-            </div>
-          </div>
+      <Reveal as="section" className="bio-row">
+        <div className="portrait"><img src={asset(ABOUT.photo)} alt="Arjun Soundarajan" /></div>
+        <div>
+          <h2>{ABOUT.role}</h2>
+          <p>{ABOUT.bio}</p>
+          <p className="with-icon"><Icon name="pin" />{ABOUT.location}</p>
+        </div>
+      </Reveal>
 
-          <aside className="services-card" aria-label="What I do">
-            <div className="card-title">
-              <span className="dot" aria-hidden="true" />
-              <span>{ABOUT.servicesTitle}</span>
-            </div>
-            {(ABOUT.services || []).map((s) => (
-              <div className="service-item" key={s.title}>
-                <div className={`service-icon ${s.color || ""}`}>
-                  <Icon svg={ICONS[s.icon]} />
-                </div>
-                <div className="service-text">
-                  <h3>{s.title}</h3>
-                  <p>{s.desc}</p>
-                </div>
-              </div>
-            ))}
-          </aside>
-        </section>
-
-        <section className="mid-row" aria-label="Journey and skills">
-          <div>
-            <div className="section-tag">{ABOUT.journeyTag}</div>
-            <h2>
-              {ABOUT.journeyHeadlineBefore}
-              <span className="accent">{ABOUT.journeyHeadlineAccent}</span>
-            </h2>
-            <div className="timeline">
-              {(ABOUT.journey || []).map((j) => (
-                <div className={`tl-item${j.active ? " active" : ""}`} key={j.years + j.title}>
-                  <span className="node" aria-hidden="true" />
-                  <div className="years">{j.years}</div>
-                  <h3>{j.title}</h3>
-                  <p>{j.desc}</p>
-                  {j.link && (
-                    <Link className="tl-link" to="/projects">
-                      {j.link.text || "View projects →"}
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="section-tag">{ABOUT.skillsTag}</div>
-            <h2>
-              {ABOUT.skillsHeadlineBefore}
-              <span className="accent">{ABOUT.skillsHeadlineAccent}</span>
-            </h2>
-            <div className="skills-grid">
-              {(ABOUT.skills || []).map((name) => (
-                <div className="skill-tile" key={name}>
-                  <div className="mark">
-                    <Icon svg={skillMarkSvg(name)} />
-                  </div>
-                  <div className="name">{name}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="stats-bar" aria-label="Highlights">
-          {(ABOUT.stats || []).map((s) => (
-            <div className="stat" key={s.label}>
-              <div className="stat-icon">
-                <Icon svg={ICONS[s.icon]} />
-              </div>
-              <div className="num">{s.num}</div>
-              <div className="label">{s.label}</div>
-            </div>
+      <section className="section">
+        <Reveal><h2>{ABOUT.servicesTitle}</h2></Reveal>
+        <div className="grid grid-2">
+          {ABOUT.services.map((s, i) => (
+            <Reveal className="card service" key={s.title} delay={i * 0.06}>
+              <Icon name={SERVICE_ICONS[s.icon]} size={30} />
+              <div><h3>{s.title}</h3><p>{s.desc}</p></div>
+            </Reveal>
           ))}
-        </section>
-      </main>
-      <footer>Arjun // ABOUT</footer>
-    </>
+        </div>
+      </section>
+
+      <section className="section">
+        <Reveal><h2>Technologies I Work With</h2></Reveal>
+        <div className="grid grid-2">
+          {SKILL_GROUPS.map((g, i) => (
+            <Reveal className="card skill" key={g.title} delay={i * 0.06}>
+              <Icon name={g.icon} size={28} />
+              <h3>{g.title}</h3>
+              <ul className="chips">{g.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <ConnectBand />
+    </main>
   );
 }
