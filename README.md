@@ -1,6 +1,6 @@
 ﻿# Arjun Soundarajan — Portfolio (Vite + React)
 
-Portfolio with Home, About, Projects, Experience and Contact pages (version 2, classic dark theme). Personal projects are in the Home carousel; work projects are on the Projects page.
+Portfolio with Home, About, Projects, Experience and Contact pages (version 3, built with shadcn/ui and Tailwind, light and dark themes). Personal projects are in the Home carousel; work projects are on the Projects page. Published under /v3/.
 
 ## Run locally
 
