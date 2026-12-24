@@ -1,6 +1,6 @@
 export const ABOUT = {
   brand: "Arjun",
-  pageTitle: "Arjun Soundarajan — About",
+  pageTitle: "ArSo — About",
 
   status: "Building software, IoT and automation.",
 

@@ -1,6 +1,6 @@
 export const CONTACT = {
   brand: "Arjun",
-  pageTitle: "Arjun Soundarajan — Contact",
+  pageTitle: "ArSo — Contact",
 
   tag: "04. CONTACT",
   headlineBefore: "Let's Build Something ",

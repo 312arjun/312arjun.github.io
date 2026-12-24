@@ -1,6 +1,6 @@
 export const PROJECTS_PAGE = {
   brand: "Arjun",
-  pageTitle: "Arjun Soundarajan — Projects",
+  pageTitle: "ArSo — Projects",
 
   tag: "02. PROJECTS",
   headlineBefore: "Things I've ",

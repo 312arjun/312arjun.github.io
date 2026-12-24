@@ -4,7 +4,7 @@ import { ConnectCard, CountUp, Page, PageHead, Reveal, Timeline } from "@/compon
 import { ABOUT } from "@/data/about.js";
 
 export default function Experience() {
-  useEffect(() => { document.title = "Arjun Soundarajan — Experience"; }, []);
+  useEffect(() => { document.title = "ArSo — Experience"; }, []);
 
   return (
     <Page>

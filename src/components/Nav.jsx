@@ -50,7 +50,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-4">
-        <Link to="/" aria-label="Arjun Soundarajan, home" className="mr-2 flex size-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">AS</Link>
+        <Link to="/" aria-label="ArSo, Arjun Soundarajan, home" className="mr-2 flex h-8 items-center justify-center rounded-lg px-2 bg-primary text-xs font-bold text-primary-foreground">ArSo</Link>
         <nav className="hidden items-center md:flex">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === "/"}
