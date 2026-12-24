@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Run by hand after pushing to version-2, which is published under /v2/.
+  # Run by hand after pushing to version-2 or version-3, published under /v2/ and /v3/.
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,19 @@ jobs:
           npm run build
           rm -f dist/CNAME
           cp -r dist ../dist/v2
+
+      # Third site: the version-3 branch, served from /v3/.
+      - uses: actions/checkout@v4
+        with:
+          ref: version-3
+          path: v3-src
+
+      - run: |
+          cd v3-src
+          npm ci
+          npm run build
+          rm -f dist/CNAME
+          cp -r dist ../dist/v3
 
       - uses: actions/configure-pages@v5
 
