@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Run by hand after pushing to version-2, which is published under /v2/.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -30,6 +34,19 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+
+      # Second site: the version-2 branch, served from /v2/.
+      - uses: actions/checkout@v4
+        with:
+          ref: version-2
+          path: v2-src
+
+      - run: |
+          cd v2-src
+          npm ci
+          npm run build
+          rm -f dist/CNAME
+          cp -r dist ../dist/v2
 
       - uses: actions/configure-pages@v5
 
