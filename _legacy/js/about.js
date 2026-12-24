@@ -18,7 +18,6 @@ const ABOUT = {
     "Experienced Software Developer with 5+ years of expertise in building secure, scalable, and high-performance enterprise and system-level applications. I work on Windows applications, web applications, cloud services and IoT/embedded projects. Passionate about building practical tools, home automation and solving real-world problems through software and hardware.",
   location: "Bengaluru, India",
 
-  resumeUrl: "docs/Arjun%27s_Resume.pdf",
   contactHref: "contact.html",
 
   servicesTitle: "What I Do",
@@ -178,18 +177,6 @@ document.getElementById("skillsHeadline").innerHTML =
   ABOUT.skillsHeadlineBefore + '<span class="accent">' + escapeHtml(ABOUT.skillsHeadlineAccent) + "</span>";
 document.getElementById("footerText").textContent = ABOUT.brand + " // ABOUT";
 
-const resumeBtn = document.getElementById("resumeBtn");
-resumeBtn.href = ABOUT.resumeUrl || "#";
-if (!ABOUT.resumeUrl || ABOUT.resumeUrl === "#") {
-  resumeBtn.removeAttribute("download");
-  resumeBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-  });
-  resumeBtn.title = "Add resumeUrl in ABOUT config";
-} else {
-  resumeBtn.setAttribute("download", "Arjun_Soundarajan_Resume.pdf");
-  resumeBtn.removeAttribute("title");
-}
 document.getElementById("contactBtn").href = ABOUT.contactHref || "contact.html";
 
 /* Portrait: try photo; fall back to placeholder */

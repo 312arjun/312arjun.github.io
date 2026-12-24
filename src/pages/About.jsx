@@ -14,8 +14,6 @@ export default function About() {
     document.title = ABOUT.pageTitle || "Arjun Soundarajan — About";
   }, []);
 
-  const resumeHref = asset(ABOUT.resumeUrl || "docs/Arjun%27s_Resume.pdf");
-
   return (
     <>
       <main>
@@ -33,10 +31,6 @@ export default function About() {
               <span>{ABOUT.location}</span>
             </div>
             <div className="btn-row">
-              <a className="btn btn-primary" href={resumeHref} download="Arjun_Soundarajan_Resume.pdf">
-                <Icon svg={ICONS.download} />
-                Download Resume
-              </a>
               <Link className="btn btn-text" to="/contact">
                 Get in touch ?
               </Link>

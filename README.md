@@ -35,7 +35,6 @@ Clean path URLs (`BrowserRouter`) need server rewrite rules and break with a rel
 
 - `src/` — React app (pages, components, styles, data, CD shelf engine)
 - `public/assets` — images (served as `assets/...`)
-- `public/docs` — resume PDF
 - `_legacy/` — previous static HTML/CSS/JS site (backup; not used by the React app)
 
 ## Notes

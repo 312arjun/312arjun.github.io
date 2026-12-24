@@ -15,7 +15,6 @@ export const ABOUT = {
     "Experienced Software Developer with 5+ years of expertise in building secure, scalable, and high-performance enterprise and system-level applications. I work on Windows applications, web applications, cloud services and IoT/embedded projects. Passionate about building practical tools, home automation and solving real-world problems through software and hardware.",
   location: "Bengaluru, India",
 
-  resumeUrl: "docs/Arjun%27s_Resume.pdf",
   contactHref: "contact.html",
 
   servicesTitle: "What I Do",

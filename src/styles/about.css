@@ -239,6 +239,7 @@ main {
   font-weight: 550;
 }
 .btn-text:hover { color: var(--amber-bright); }
+.btn-row .btn-text:first-child { padding-left: 0; }
 
 /* Portrait */
 .portrait-col {
