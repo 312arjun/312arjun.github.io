@@ -75,6 +75,10 @@ export function createCdShelf({ stageEl, sceneEl, projects, startIndex = 0, onCh
       overlay.innerHTML = '<div class="slot">PROJECT</div><div class="name"></div>';
       overlay.querySelector(".name").textContent = project.title;
       btn.appendChild(overlay);
+      // Enter/Space only: pointer clicks are already handled by endDrag.
+      btn.addEventListener("click", (e) => {
+        if (e.detail === 0) goToIndex(index);
+      });
       stageEl.appendChild(btn);
       cards.push(btn);
     });
@@ -206,7 +210,7 @@ export function createCdShelf({ stageEl, sceneEl, projects, startIndex = 0, onCh
     const pid = pointerId;
     pointerId = null;
     try { if (pid != null) sceneEl.releasePointerCapture(pid); } catch (_) {}
-    if (moved < CLICK_THRESHOLD && hitCardIndex != null && !Number.isNaN(hitCardIndex)) {
+    if (e?.type !== "pointercancel" && moved < CLICK_THRESHOLD && hitCardIndex != null && !Number.isNaN(hitCardIndex)) {
       goToIndex(hitCardIndex, true);
     } else {
       beginSnapTo(Math.round(angle + velocity / FRICTION));
@@ -228,6 +232,7 @@ export function createCdShelf({ stageEl, sceneEl, projects, startIndex = 0, onCh
     velocity = v;
   }
   function onKey(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowLeft") nudge(-1);
     if (e.key === "ArrowRight") nudge(1);
   }

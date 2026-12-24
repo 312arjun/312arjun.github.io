@@ -32,7 +32,7 @@ export default function About() {
             </div>
             <div className="btn-row">
               <Link className="btn btn-text" to="/contact">
-                Get in touch ?
+                Get in touch →
               </Link>
             </div>
           </div>
@@ -50,7 +50,7 @@ export default function About() {
               />
               <div className="portrait-placeholder">
                 <div className="initials">{ABOUT.initials || "AS"}</div>
-                <div className="hint">Add assets/about_photo.png</div>
+                <div className="hint">Add assets/about_photo.webp</div>
               </div>
               <div className="status-pill">
                 <span className="live" aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function About() {
                   <p>{j.desc}</p>
                   {j.link && (
                     <Link className="tl-link" to="/projects">
-                      {j.link.text || "View projects ?"}
+                      {j.link.text || "View projects →"}
                     </Link>
                   )}
                 </div>

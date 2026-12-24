@@ -9,9 +9,9 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    document.title = CONTACT.pageTitle || "Arjun Soundarajan � Contact";
+    document.title = CONTACT.pageTitle || "Arjun Soundarajan — Contact";
     document.body.classList.add("page-contact");
-    document.body.style.setProperty("--page-bg", `url("${absAsset("assets/backgrounds/contact_bg.png")}")`);
+    document.body.style.setProperty("--page-bg", `url("${absAsset("assets/backgrounds/contact_bg.webp")}")`);
     return () => {
       document.body.classList.remove("page-contact");
       document.body.style.removeProperty("--page-bg");

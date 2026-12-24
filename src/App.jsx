@@ -9,7 +9,7 @@ import Contact from "./pages/Contact.jsx";
 function AnimatedRoutes() {
   const location = useLocation();
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}>
       <motion.div
         key={location.pathname}
         className="route-view"
@@ -23,6 +23,7 @@ function AnimatedRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Work />} />
         </Routes>
       </motion.div>
     </AnimatePresence>

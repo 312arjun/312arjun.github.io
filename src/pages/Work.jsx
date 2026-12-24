@@ -22,7 +22,7 @@ export default function Work() {
   useEffect(() => {
     document.title = SITE.pageTitle || "Arjun Soundarajan";
     document.body.classList.add("page-work");
-    document.body.style.setProperty("--page-bg", `url("${absAsset("assets/backgrounds/background.png")}")`);
+    document.body.style.setProperty("--page-bg", `url("${absAsset("assets/backgrounds/background.webp")}")`);
     return () => {
       document.body.classList.remove("page-work");
       document.body.style.removeProperty("--page-bg");
@@ -66,7 +66,7 @@ export default function Work() {
           <div className="turntable-scene" ref={sceneRef}>
             <button className="shelf-arrow prev" type="button" aria-label="Previous project" onClick={() => shelfRef.current?.nudge(-1)}>{"<"}</button>
             <button className="shelf-arrow next" type="button" aria-label="Next project" onClick={() => shelfRef.current?.nudge(1)}>{">"}</button>
-            <img className="tray" src={asset("assets/backgrounds/shelf.png")} alt="" draggable="false" />
+            <img className="tray" src={asset("assets/backgrounds/shelf.webp")} alt="" draggable="false" />
             <div className="cd-stage" ref={stageRef} />
           </div>
           <div className="shelf-caption">

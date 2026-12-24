@@ -183,7 +183,7 @@ main {
   perspective: 1600px;
   perspective-origin: 50% 38%;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   border-radius: 12px;
