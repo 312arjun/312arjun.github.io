@@ -3,14 +3,12 @@ export default function HeroArt() {
   return (
     <svg className="hero-art" viewBox="0 0 520 380" role="img" aria-label="Illustration of a laptop, a phone and a small sensor device on a desk">
       {/* room */}
-      <rect x="0" y="0" width="520" height="380" rx="28" fill="#27325e" />
-      <circle cx="420" cy="74" r="96" fill="#313f74" />
       <g>
-        <rect x="34" y="36" width="112" height="92" rx="8" fill="#e9edf6" />
+        <rect x="34" y="36" width="112" height="92" rx="8" fill="#d2d2d7" />
         <rect x="42" y="44" width="96" height="76" rx="3" fill="#8ecbff" />
         <circle cx="112" cy="68" r="13" fill="#ffc94d" />
         <path d="M42 104q26-30 52-6t44-8v30H42z" fill="#3fae72" />
-        <path d="M90 44v76M42 82h96" stroke="#e9edf6" strokeWidth="5" />
+        <path d="M90 44v76M42 82h96" stroke="#d2d2d7" strokeWidth="5" />
       </g>
       <g>
         <path d="M178 40h64l-8 8h-48z" fill="#b9804f" />
@@ -43,7 +41,7 @@ export default function HeroArt() {
       <path d="M96 292h300l34 14H62z" fill="#232326" stroke="#48484e" strokeWidth="2" strokeLinejoin="round" />
       {/* mug */}
       <g>
-        <path className="steam" d="M143 250q-8-10 0-20t0-20" fill="none" stroke="#e9edf6" strokeWidth="3" strokeLinecap="round" />
+        <path className="steam" d="M143 250q-8-10 0-20t0-20" fill="none" stroke="#d2d2d7" strokeWidth="3" strokeLinecap="round" />
         <rect x="127" y="264" width="34" height="52" rx="6" fill="#ff6b6b" />
         <path d="M161 276q18 2 0 24" fill="none" stroke="#ff6b6b" strokeWidth="6" />
       </g>

@@ -26,7 +26,7 @@ export default function Home() {
 
   return (
     <main className="wrap home">
-      <section className="hero">
+      <section className="hero band gray">
         <div>
           <motion.div className="eyebrow" {...rise(0.05)}>Hi, I’m Arjun</motion.div>
           <h1 aria-label="Turning Ideas Into Reality">
@@ -54,7 +54,7 @@ export default function Home() {
         <motion.div {...rise(0.25)}><HeroArt /></motion.div>
       </section>
 
-      <section className="section">
+      <section className="section band black">
         <Reveal className="section-head">
           <h2>Personal Projects</h2>
           <TextLink to="/projects">View work projects</TextLink>
@@ -62,7 +62,7 @@ export default function Home() {
         <Shelf />
       </section>
 
-      <Reveal as="section" className="intro">
+      <Reveal as="section" className="intro band white">
         <div>
           <h2>About Me</h2>
           <p>
@@ -76,7 +76,7 @@ export default function Home() {
         </ul>
       </Reveal>
 
-      <section className="section">
+      <section className="section band gray">
         <Reveal><h2>My Skills</h2></Reveal>
         <div className="grid grid-4">
           {SKILL_GROUPS.map((g, i) => (
@@ -89,7 +89,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section band white">
         <Reveal className="section-head">
           <h2>Experience</h2>
           <TextLink to="/experience">Full journey</TextLink>
