@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Icon from "./icons.jsx";
 import { CONTACT } from "../data/contact.js";
@@ -20,6 +21,34 @@ export function Reveal({ children, delay = 0, className, as = "div", ...rest }) 
   );
 }
 
+/** Chips that pop in one after another. */
+export function Chips({ items }) {
+  return (
+    <motion.ul className="chips" initial="off" whileInView="on" viewport={{ once: true }}
+      variants={{ on: { transition: { staggerChildren: 0.05, delayChildren: 0.15 } } }}>
+      {items.map((t) => (
+        <motion.li key={t} variants={{ off: { opacity: 0, scale: 0.7 }, on: { opacity: 1, scale: 1 } }}>{t}</motion.li>
+      ))}
+    </motion.ul>
+  );
+}
+
+/** Counts "8+" up from zero when it scrolls into view. */
+export function CountUp({ value }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+  const target = parseInt(value, 10);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!seen) return;
+    if (reduce) return setN(target);
+    const run = animate(0, target, { duration: 1.4, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
+    return () => run.stop();
+  }, [seen, reduce, target]);
+  return <strong ref={ref}>{n}{String(value).replace(/^\d+/, "")}</strong>;
+}
+
 export function TextLink({ to, children }) {
   return (
     <Link className="text-link" to={to}>
@@ -38,10 +67,19 @@ export function PageHead({ eyebrow, title, accent, lead }) {
   );
 }
 
-const live = (url) => (url && url !== "#" ? url : null);
+export function ProjectLink({ url }) {
+  return url && url !== "#" ? (
+    <a className="text-link" href={url} target="_blank" rel="noopener noreferrer">
+      <Icon name="github" size={16} /> View on GitHub
+    </a>
+  ) : (
+    <span className="link-off" aria-disabled="true">
+      <Icon name="lock" size={15} /> Code is private
+    </span>
+  );
+}
 
 export function ProjectCard({ project }) {
-  const repo = live(project.github);
   return (
     <article className="card project">
       <div className={`project-art tone-${project.tone}`}>
@@ -51,18 +89,8 @@ export function ProjectCard({ project }) {
         <div className="kicker">{project.category}</div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <ul className="chips">
-          {project.tags.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-        {repo ? (
-          <a className="text-link" href={repo} target="_blank" rel="noopener noreferrer">
-            <Icon name="github" size={16} /> View on GitHub
-          </a>
-        ) : (
-          <span className="link-off" aria-disabled="true">
-            <Icon name="lock" size={15} /> Code is private
-          </span>
-        )}
+        <Chips items={project.tags} />
+        <ProjectLink url={project.github} />
       </div>
     </article>
   );

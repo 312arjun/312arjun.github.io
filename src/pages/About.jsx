@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import Icon from "../components/icons.jsx";
-import { Reveal, PageHead, ConnectBand } from "../components/ui.jsx";
+import { Reveal, PageHead, ConnectBand, Chips } from "../components/ui.jsx";
 import { ABOUT } from "../data/about.js";
 import { SKILL_GROUPS } from "../data/projects.js";
-import { asset } from "../data/paths.js";
 
 const SERVICE_ICONS = { monitor: "window", gear: "cloud", cube: "home", shield: "shield" };
 
@@ -15,12 +14,15 @@ export default function About() {
       <PageHead eyebrow="About" title="Hi, I’m" accent="Arjun." />
 
       <Reveal as="section" className="bio-row">
-        <div className="portrait"><img src={asset(ABOUT.photo)} alt="Arjun Soundarajan" /></div>
         <div>
           <h2>{ABOUT.role}</h2>
           <p>{ABOUT.bio}</p>
-          <p className="with-icon"><Icon name="pin" />{ABOUT.location}</p>
         </div>
+        <ul className="facts side-facts">
+          <li><Icon name="pin" />{ABOUT.location}</li>
+          <li><Icon name="briefcase" />Senior Software Developer</li>
+          <li><Icon name="clock" />5+ years of experience</li>
+        </ul>
       </Reveal>
 
       <section className="section">
@@ -42,7 +44,7 @@ export default function About() {
             <Reveal className="card skill" key={g.title} delay={i * 0.06}>
               <Icon name={g.icon} size={28} />
               <h3>{g.title}</h3>
-              <ul className="chips">{g.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+              <Chips items={g.skills} />
             </Reveal>
           ))}
         </div>

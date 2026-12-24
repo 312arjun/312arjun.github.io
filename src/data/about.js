@@ -2,9 +2,6 @@ export const ABOUT = {
   brand: "Arjun",
   pageTitle: "Arjun Soundarajan — About",
 
-  /* Portrait — drop a photo at this path; placeholder shows if missing */
-  photo: "assets/about_photo.webp",
-  initials: "AS",
   status: "Building software, IoT and automation.",
 
   tag: "01. ABOUT",

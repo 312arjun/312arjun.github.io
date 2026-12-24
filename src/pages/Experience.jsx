@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Reveal, PageHead, Timeline, ConnectBand } from "../components/ui.jsx";
+import { Reveal, PageHead, Timeline, ConnectBand, CountUp } from "../components/ui.jsx";
 import { ABOUT } from "../data/about.js";
 
 export default function Experience() {
@@ -14,7 +14,7 @@ export default function Experience() {
         <div className="grid grid-4">
           {ABOUT.stats.map((s, i) => (
             <Reveal className="card stat" key={s.label} delay={i * 0.06}>
-              <strong>{s.num}</strong>
+              <CountUp value={s.num} />
               <span>{s.label}</span>
             </Reveal>
           ))}

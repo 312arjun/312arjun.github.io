@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PageHead, ProjectCard, ConnectBand } from "../components/ui.jsx";
 import { PROJECTS_PAGE } from "../data/projectsPage.js";
-import { ALL_PROJECTS } from "../data/projects.js";
+import { WORK_PROJECTS } from "../data/projects.js";
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
@@ -12,7 +12,7 @@ export default function Projects() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ALL_PROJECTS.filter((p) => {
+    return WORK_PROJECTS.filter((p) => {
       if (filter !== "All" && p.filter !== filter) return false;
       return !q || [p.title, p.description, p.category, ...p.tags].join(" ").toLowerCase().includes(q);
     });
@@ -20,7 +20,8 @@ export default function Projects() {
 
   return (
     <main className="wrap">
-      <PageHead eyebrow="Projects" title="Things I’ve" accent="Built." lead={PROJECTS_PAGE.introLeft} />
+      <PageHead eyebrow="Projects" title="Work I’ve" accent="Done."
+        lead="Industry work across enterprise applications, cloud platforms, networking and tools." />
 
       <div className="toolbar">
         <div className="pills" role="group" aria-label="Filter projects">

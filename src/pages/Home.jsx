@@ -1,12 +1,12 @@
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Icon from "../components/icons.jsx";
+import Shelf from "../components/Shelf.jsx";
 import HeroArt from "../components/HeroArt.jsx";
-import { Reveal, TextLink, ProjectCard, Timeline, ConnectBand } from "../components/ui.jsx";
+import { Reveal, TextLink, Timeline, ConnectBand } from "../components/ui.jsx";
 import { ABOUT } from "../data/about.js";
-import { FEATURED, SKILL_GROUPS } from "../data/projects.js";
-import { asset } from "../data/paths.js";
+import { SKILL_GROUPS } from "../data/projects.js";
 
 const FACTS = [
   { icon: "pin", text: "Bengaluru, India" },
@@ -29,7 +29,20 @@ export default function Home() {
       <section className="hero">
         <div>
           <motion.div className="eyebrow" {...rise(0.05)}>Hi, I’m Arjun</motion.div>
-          <motion.h1 {...rise(0.12)}>Turning Ideas<br />Into <span className="accent">Reality</span></motion.h1>
+          <h1 aria-label="Turning Ideas Into Reality">
+            {["Turning", "Ideas", "Into", "Reality"].map((word, i) => (
+              <Fragment key={word}>
+                <span className="word" aria-hidden="true">
+                  <motion.span className={word === "Reality" ? "accent" : undefined}
+                    initial={{ y: "110%" }} animate={{ y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.15 + i * 0.11, ease: [0.22, 1, 0.36, 1] }}>
+                    {word}
+                  </motion.span>
+                </span>
+                {i === 1 ? <br /> : " "}
+              </Fragment>
+            ))}
+          </h1>
           <motion.p className="lead" {...rise(0.2)}>
             Software developer, builder and problem solver, working across applications, cloud and smart home hardware.
           </motion.p>
@@ -41,8 +54,15 @@ export default function Home() {
         <motion.div {...rise(0.25)}><HeroArt /></motion.div>
       </section>
 
+      <section className="section">
+        <Reveal className="section-head">
+          <h2>Personal Projects</h2>
+          <TextLink to="/projects">View work projects</TextLink>
+        </Reveal>
+        <Shelf />
+      </section>
+
       <Reveal as="section" className="intro">
-        <div className="portrait"><img src={asset(ABOUT.photo)} alt="Arjun Soundarajan" /></div>
         <div>
           <h2>About Me</h2>
           <p>
@@ -65,18 +85,6 @@ export default function Home() {
               <h3>{g.title}</h3>
               <p>{g.skills.join(", ")}</p>
             </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <Reveal className="section-head">
-          <h2>Featured Projects</h2>
-          <TextLink to="/projects">View All Projects</TextLink>
-        </Reveal>
-        <div className="grid grid-3">
-          {FEATURED.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="fill"><ProjectCard project={p} /></Reveal>
           ))}
         </div>
       </section>

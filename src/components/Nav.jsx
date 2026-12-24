@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { motion, useScroll } from "framer-motion";
 import Icon from "./icons.jsx";
 
 const links = [
@@ -14,6 +15,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
+  const { scrollYProgress } = useScroll();
 
   return (
     <header className="nav">
@@ -24,11 +26,19 @@ export default function Nav() {
         </button>
         <nav className={open ? "nav-links open" : "nav-links"}>
           {links.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === "/"}>{l.label}</NavLink>
+            <NavLink key={l.to} to={l.to} end={l.to === "/"}>
+              {({ isActive }) => (
+                <>
+                  {l.label}
+                  {isActive && <motion.span layoutId="nav-underline" className="underline" />}
+                </>
+              )}
+            </NavLink>
           ))}
         </nav>
         <Link className="btn btn-line btn-small talk" to="/contact">Let’s Talk <Icon name="arrow" size={14} /></Link>
       </div>
+      <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
     </header>
   );
 }
