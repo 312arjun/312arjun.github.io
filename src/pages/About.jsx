@@ -19,9 +19,9 @@ export default function About() {
           <p>{ABOUT.bio}</p>
         </div>
         <ul className="facts side-facts">
-          <li><Icon name="pin" />{ABOUT.location}</li>
-          <li><Icon name="briefcase" />Senior Software Developer</li>
-          <li><Icon name="clock" />5+ years of experience</li>
+          <li><span className="tile small"><Icon name="pin" size={17} /></span>{ABOUT.location}</li>
+          <li><span className="tile small"><Icon name="briefcase" size={17} /></span>Senior Software Developer</li>
+          <li><span className="tile small"><Icon name="clock" size={17} /></span>5+ years of experience</li>
         </ul>
       </Reveal>
 
@@ -30,7 +30,7 @@ export default function About() {
         <div className="grid grid-2">
           {ABOUT.services.map((s, i) => (
             <Reveal className="card service" key={s.title} delay={i * 0.06}>
-              <Icon name={SERVICE_ICONS[s.icon]} size={30} />
+              <span className="tile"><Icon name={SERVICE_ICONS[s.icon]} size={26} /></span>
               <div><h3>{s.title}</h3><p>{s.desc}</p></div>
             </Reveal>
           ))}
@@ -42,7 +42,7 @@ export default function About() {
         <div className="grid grid-2">
           {SKILL_GROUPS.map((g, i) => (
             <Reveal className="card skill" key={g.title} delay={i * 0.06}>
-              <Icon name={g.icon} size={28} />
+              <span className="tile"><Icon name={g.icon} size={26} /></span>
               <h3>{g.title}</h3>
               <Chips items={g.skills} />
             </Reveal>

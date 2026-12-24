@@ -76,11 +76,11 @@ export default function Contact() {
       <div className="contact">
         <Reveal as="section" aria-label="Contact details">
           <ul className="facts contact-facts">
-            <li><Icon name="mail" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            <li><Icon name="pin" />{CONTACT.location}</li>
-            <li><Icon name="clock" />{CONTACT.timezone}</li>
-            <li><Icon name="github" /><a href={CONTACT.socials.github} target="_blank" rel="noopener noreferrer">github.com/312arjun</a></li>
-            <li><Icon name="linkedin" /><a href={CONTACT.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><span className="tile small"><Icon name="mail" size={17} /></span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><span className="tile small"><Icon name="pin" size={17} /></span>{CONTACT.location}</li>
+            <li><span className="tile small"><Icon name="clock" size={17} /></span>{CONTACT.timezone}</li>
+            <li><span className="tile small"><Icon name="github" size={17} /></span><a href={CONTACT.socials.github} target="_blank" rel="noopener noreferrer">github.com/312arjun</a></li>
+            <li><span className="tile small"><Icon name="linkedin" size={17} /></span><a href={CONTACT.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </Reveal>
         <Reveal as="section" className="card form-card" delay={0.1}>

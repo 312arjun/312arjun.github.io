@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Icon from "./icons.jsx";
+import Art from "./art.jsx";
 import { CONTACT } from "../data/contact.js";
 
 /** Fade-and-rise once, when the block scrolls into view. */
@@ -82,9 +83,7 @@ export function ProjectLink({ url }) {
 export function ProjectCard({ project }) {
   return (
     <article className="card project">
-      <div className={`project-art tone-${project.tone}`}>
-        <Icon name={project.icon} size={56} />
-      </div>
+      <div className="project-art"><Art id={project.id} /></div>
       <div className="project-body">
         <div className="kicker">{project.category}</div>
         <h3>{project.title}</h3>

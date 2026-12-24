@@ -4,10 +4,10 @@ import Icon from "./icons.jsx";
 import { ProjectLink } from "./ui.jsx";
 import { createCdShelf } from "../lib/cdShelf.js";
 import { PERSONAL_PROJECTS } from "../data/projects.js";
-import { asset } from "../data/paths.js";
+import Art from "./art.jsx";
 
 const START = 2;
-const ITEMS = PERSONAL_PROJECTS.map((p) => ({ ...p, image: asset(p.image) }));
+const ITEMS = PERSONAL_PROJECTS;
 
 /** CD-case carousel of personal projects with the selected project's details below. */
 export default function Shelf() {
@@ -52,7 +52,17 @@ export default function Shelf() {
     <div className="shelf" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <div className="shelf-scene" ref={sceneRef}>
-        <div className="cd-stage" ref={stageRef} />
+        <div className="cd-stage" ref={stageRef}>
+          {ITEMS.map((item) => (
+            <button type="button" className="cd-card" key={item.id} aria-label={item.title}>
+              <span className="cd-spine" />
+              <span className="cd-cover">
+                <Art id={item.id} />
+                <span className="cd-label"><b>{item.title}</b><small>{item.subtitle}</small></span>
+              </span>
+            </button>
+          ))}
+        </div>
         <button type="button" className="shelf-arrow prev" aria-label="Previous project" onClick={() => shelfRef.current?.nudge(-1)}>
           <Icon name="arrow" />
         </button>

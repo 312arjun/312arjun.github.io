@@ -53,34 +53,18 @@ export function createCdShelf({ stageEl, sceneEl, projects, startIndex = 0, onCh
     const n = projects.length;
     return ((Math.round(i) % n) + n) % n;
   };
-  const isBlank = (src) => !src || String(src).includes("CD_without_artwork");
+  const onCardKey = [];
 
   function build() {
-    stageEl.innerHTML = "";
-    cards = [];
-    projects.forEach((project, index) => {
-      const blank = isBlank(project.image);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cd-card" + (blank ? " is-blank" : "");
-      btn.dataset.index = String(index);
-      btn.setAttribute("aria-label", project.title);
-      const img = document.createElement("img");
-      img.src = project.image;
-      img.alt = project.title;
-      img.draggable = false;
-      btn.appendChild(img);
-      const overlay = document.createElement("div");
-      overlay.className = "cd-overlay";
-      overlay.innerHTML = '<div class="slot">PROJECT</div><div class="name"></div>';
-      overlay.querySelector(".name").textContent = project.title;
-      btn.appendChild(overlay);
+    cards = Array.from(stageEl.querySelectorAll(".cd-card"));
+    cards.forEach((card, index) => {
+      card.dataset.index = String(index);
       // Enter/Space only: pointer clicks are already handled by endDrag.
-      btn.addEventListener("click", (e) => {
+      const onClick = (e) => {
         if (e.detail === 0) goToIndex(index);
-      });
-      stageEl.appendChild(btn);
-      cards.push(btn);
+      };
+      card.addEventListener("click", onClick);
+      onCardKey.push(() => card.removeEventListener("click", onClick));
     });
   }
 
@@ -103,9 +87,10 @@ export function createCdShelf({ stageEl, sceneEl, projects, startIndex = 0, onCh
         -Math.abs(cos) * ARC.radiusY +
         (1 - Math.abs(offset) / (n / 2)) * ARC.yLift +
         ARC.baseY;
-      const zPos = (cos - 1) * ARC.depth;
+      let zPos = (cos - 1) * ARC.depth;
       const ao = Math.abs(offset);
       const proximity = Math.exp(-(ao * ao) / 1.6);
+      zPos += proximity * 90; // keep the selected case in front of its neighbours
       const scale = ARC.scaleEdge + (ARC.scaleCenter - ARC.scaleEdge) * proximity;
       const rotY = -thetaDeg * ARC.rotFactor;
       card.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${zPos.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
@@ -269,6 +254,7 @@ export function createCdShelf({ stageEl, sceneEl, projects, startIndex = 0, onCh
     destroy() {
       destroyed = true;
       cancelAnimationFrame(raf);
+      onCardKey.forEach((off) => off());
       sceneEl.removeEventListener("pointerdown", onPointerDown);
       sceneEl.removeEventListener("pointermove", onPointerMove);
       sceneEl.removeEventListener("pointerup", endDrag);

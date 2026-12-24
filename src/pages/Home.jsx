@@ -25,7 +25,7 @@ export default function Home() {
   useEffect(() => { document.title = "Arjun Soundarajan — Software Developer"; }, []);
 
   return (
-    <main className="wrap">
+    <main className="wrap home">
       <section className="hero">
         <div>
           <motion.div className="eyebrow" {...rise(0.05)}>Hi, I’m Arjun</motion.div>
@@ -72,7 +72,7 @@ export default function Home() {
           <TextLink to="/about">Know more about me</TextLink>
         </div>
         <ul className="facts">
-          {FACTS.map((f) => <li key={f.text}><Icon name={f.icon} />{f.text}</li>)}
+          {FACTS.map((f) => <li key={f.text}><span className="tile small"><Icon name={f.icon} size={17} /></span>{f.text}</li>)}
         </ul>
       </Reveal>
 
@@ -81,7 +81,7 @@ export default function Home() {
         <div className="grid grid-4">
           {SKILL_GROUPS.map((g, i) => (
             <Reveal className="card skill" key={g.title} delay={i * 0.07}>
-              <Icon name={g.icon} size={28} />
+              <span className="tile"><Icon name={g.icon} size={26} /></span>
               <h3>{g.title}</h3>
               <p>{g.skills.join(", ")}</p>
             </Reveal>

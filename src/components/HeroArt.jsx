@@ -2,7 +2,29 @@
 export default function HeroArt() {
   return (
     <svg className="hero-art" viewBox="0 0 520 380" role="img" aria-label="Illustration of a laptop, a phone and a small sensor device on a desk">
-      <line x1="10" y1="322" x2="510" y2="322" stroke="#3a3a3f" strokeWidth="2" />
+      {/* room */}
+      <rect x="0" y="0" width="520" height="380" rx="28" fill="#27325e" />
+      <circle cx="420" cy="74" r="96" fill="#313f74" />
+      <g>
+        <rect x="34" y="36" width="112" height="92" rx="8" fill="#e9edf6" />
+        <rect x="42" y="44" width="96" height="76" rx="3" fill="#8ecbff" />
+        <circle cx="112" cy="68" r="13" fill="#ffc94d" />
+        <path d="M42 104q26-30 52-6t44-8v30H42z" fill="#3fae72" />
+        <path d="M90 44v76M42 82h96" stroke="#e9edf6" strokeWidth="5" />
+      </g>
+      <g>
+        <path d="M178 40h64l-8 8h-48z" fill="#b9804f" />
+        <rect x="190" y="18" width="10" height="22" rx="2" fill="#ff6b6b" />
+        <rect x="201" y="14" width="9" height="26" rx="2" fill="#ffc94d" />
+        <rect x="211" y="20" width="11" height="20" rx="2" fill="#35c5bd" />
+      </g>
+      {/* desk */}
+      <path d="M0 322h520v30q0 28-28 28H28q-28 0-28-28z" fill="#8a5a36" />
+      <rect x="0" y="316" width="520" height="12" fill="#c58a57" />
+      {/* plant */}
+      <g className="sway">
+        <path d="M466 150q-34 12-22 54 24-8 22-54zM470 168q34 4 30 44-28-2-30-44zM466 128q22 24 4 66-18-30-4-66z" fill="#3fae72" />
+      </g>
       {/* laptop */}
       <rect x="96" y="92" width="300" height="200" rx="14" fill="#1c1c1f" stroke="#48484e" strokeWidth="2" />
       <rect x="110" y="106" width="272" height="172" rx="4" fill="#0e0e10" />
@@ -19,6 +41,12 @@ export default function HeroArt() {
       </g>
       <path d="M62 306h368l-14 16H76z" fill="#2c2c30" stroke="#48484e" strokeWidth="2" strokeLinejoin="round" />
       <path d="M96 292h300l34 14H62z" fill="#232326" stroke="#48484e" strokeWidth="2" strokeLinejoin="round" />
+      {/* mug */}
+      <g>
+        <path className="steam" d="M143 250q-8-10 0-20t0-20" fill="none" stroke="#e9edf6" strokeWidth="3" strokeLinecap="round" />
+        <rect x="127" y="264" width="34" height="52" rx="6" fill="#ff6b6b" />
+        <path d="M161 276q18 2 0 24" fill="none" stroke="#ff6b6b" strokeWidth="6" />
+      </g>
       {/* sensor puck with display */}
       <g className="drop-in" style={{ animationDelay: ".2s" }}>
         <rect x="24" y="244" width="92" height="78" rx="14" fill="#f5f5f7" />
